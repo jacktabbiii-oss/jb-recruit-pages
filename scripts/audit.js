@@ -26,7 +26,7 @@ const TE_OK=[/tight end and linebacker/i,/former NFL tight end/i,/tight end room
       videos:[...document.querySelectorAll('video')].map(v=>v.getAttribute('src')),
       emptyHead:[...document.querySelectorAll('h1,h2,h3,.eyebrow')].filter(e=>!e.textContent.trim()&&!e.closest('[hidden]')).map(e=>e.id||e.className),
       h1:(()=>{const h=document.querySelector('#heroName');return [...h.children].some(c=>{c.style.display='inline-block';const w=c.getBoundingClientRect().width;c.style.display='';return w>h.clientWidth+2})})()}});
-   for(const n of others)if(info.text.includes(n))out('FAIL',r.slug,`${dev}: mentions another recruit "${n}"`);
+   for(const n of others)if(new RegExp(`\\b${n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}\\b`).test(info.text))out('FAIL',r.slug,`${dev}: mentions another recruit "${n}"`);
    for(const j of ['undefined','NaN','${','[object','null ·','· null'])if(info.text.includes(j))out('FAIL',r.slug,`${dev}: template junk "${j}"`);
    errs.forEach(e=>out('FAIL',r.slug,`${dev}: JS error ${e.slice(0,120)}`));bad.forEach(e=>out('FAIL',r.slug,`${dev}: ${e}`));
    info.brokenImg.forEach(s=>out('FAIL',r.slug,`${dev}: broken image ${s}`));
