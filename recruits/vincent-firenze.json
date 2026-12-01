@@ -433,42 +433,7 @@
     "h": "Let's sit down and walk it through",
     "lede": "This page is the outline. In person we'll talk through the decision in front of you, declare or return, and what each road looks like from here to your second contract. Bring your family and your questions."
   },
-  "comp": {
-    "eyebrow": "Who we see",
-    "h": "We see Kristian Welch",
-    "lede": "Same build, same job. Welch was a 6-3 linebacker at Iowa who went undrafted in 2020, made a roster anyway, and is now in his seventh NFL season. He did it with us.",
-    "me": "/recruits/vincent-firenze/comp-cut.webp",
-    "them": "/clients/card/welch.webp",
-    "themName": "Kristian Welch",
-    "rows": [
-      [
-        "School",
-        "Wake Forest · ACC",
-        "Iowa · Big Ten"
-      ],
-      [
-        "Size",
-        "6-4 · 230",
-        "6-3 · 240"
-      ],
-      [
-        "Role",
-        "Linebacker",
-        "Linebacker and special teams"
-      ],
-      [
-        "Path",
-        "Dayton transfer · 2× ACC LB of the Week",
-        "Undrafted · 2020"
-      ],
-      [
-        "Now",
-        "Draft-eligible 2027",
-        "Year 7 · Packers"
-      ]
-    ],
-    "foot": "Welch wasn't drafted and has played 80-plus NFL games. A linebacker who tackles, covers kicks and knows the defense stays employed. That's the plan we'd build for you."
-  },
+  "comp": null,
   "training": null,
   "ogFor": "Prepared for Vincent and his family",
   "copy": [
