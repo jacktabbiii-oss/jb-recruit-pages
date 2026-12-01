@@ -16,7 +16,36 @@
   "height": "6-4",
   "weight": "250",
   "draftClass": "Draft-eligible 2027",
-  "photos": [],
+  "photos": [
+    {
+      "src": "/recruits/sam-west/g-shush.webp",
+      "cap": "",
+      "sub": "",
+      "wm": "",
+      "focus": "48% 22%"
+    },
+    {
+      "src": "/recruits/sam-west/g-run.webp",
+      "cap": "",
+      "sub": "",
+      "wm": "",
+      "focus": "50% 30%"
+    },
+    {
+      "src": "/recruits/sam-west/g-stance.webp",
+      "cap": "",
+      "sub": "",
+      "wm": "",
+      "focus": "55% 35%"
+    },
+    {
+      "src": "/recruits/sam-west/g-td.webp",
+      "cap": "",
+      "sub": "",
+      "wm": "",
+      "focus": "50% 40%"
+    }
+  ],
   "plays": [],
   "defaultPick": 150,
   "timeline": [
@@ -457,5 +486,6 @@
       "name": "Dad",
       "role": "family"
     }
-  ]
+  ],
+  "shareImage": "/recruits/sam-west/share-1.jpg"
 }
