@@ -18,8 +18,52 @@
   "draftClass": "Draft-eligible 2027",
   "positionGroup": "DB",
   "heroStyle": "bleed",
-  "photos": [],
+  "photos": [
+    {
+      "src": "/recruits/davaughn-patterson/g-point.webp",
+      "cap": "",
+      "sub": "",
+      "wm": "",
+      "focus": "50% 22%"
+    },
+    {
+      "src": "/recruits/davaughn-patterson/g-walk.webp",
+      "cap": "",
+      "sub": "",
+      "wm": "",
+      "focus": "50% 25%"
+    },
+    {
+      "src": "/recruits/davaughn-patterson/g-duke.webp",
+      "cap": "",
+      "sub": "",
+      "wm": "",
+      "focus": "40% 30%"
+    },
+    {
+      "src": "/recruits/davaughn-patterson/g-sack.webp",
+      "cap": "",
+      "sub": "",
+      "wm": "",
+      "focus": "60% 30%"
+    },
+    {
+      "src": "/recruits/davaughn-patterson/g-night.webp",
+      "cap": "",
+      "sub": "",
+      "wm": "",
+      "focus": "50% 45%"
+    },
+    {
+      "src": "/recruits/davaughn-patterson/g-kickoff.webp",
+      "cap": "",
+      "sub": "",
+      "wm": "",
+      "focus": "50% 30%"
+    }
+  ],
   "honors": [
+    "Team captain",
     "Senior Bowl watch list",
     "Preseason All-ACC (Athlon 3rd team)"
   ],
@@ -401,7 +445,7 @@
     "eyebrow": "Who we see",
     "h": "We see Amani Hooker",
     "lede": "Same job: a safety who also covers the slot. Hooker did both at Iowa, went in Round 4, and is on his second extension in Tennessee. He did it with us.",
-    "me": null,
+    "me": "/recruits/davaughn-patterson/comp-cut.webp",
     "them": "/clients/card/hooker.webp",
     "themName": "Amani Hooker",
     "rows": [
@@ -422,7 +466,7 @@
       ],
       [
         "Path",
-        "Senior Bowl watch list",
+        "Captain · Senior Bowl watch list",
         "Rd 4 · Pick 116 · 2019"
       ],
       [
@@ -472,5 +516,6 @@
       "name": "Dad",
       "role": "family"
     }
-  ]
+  ],
+  "shareImage": "/recruits/davaughn-patterson/share-1.jpg"
 }
