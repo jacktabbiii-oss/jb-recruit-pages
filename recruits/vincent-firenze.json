@@ -18,7 +18,43 @@
   "draftClass": "Draft-eligible 2027",
   "positionGroup": "LB",
   "heroStyle": "bleed",
-  "photos": [],
+  "photos": [
+    {
+      "src": "/recruits/vincent-firenze/g-virginia.webp",
+      "cap": "",
+      "sub": "",
+      "wm": "",
+      "focus": "45% 40%"
+    },
+    {
+      "src": "/recruits/vincent-firenze/g-akron.webp",
+      "cap": "",
+      "sub": "",
+      "wm": "",
+      "focus": "45% 35%"
+    },
+    {
+      "src": "/recruits/vincent-firenze/g-sideline.webp",
+      "cap": "",
+      "sub": "",
+      "wm": "",
+      "focus": "50% 25%"
+    },
+    {
+      "src": "/recruits/vincent-firenze/g-celebrate.webp",
+      "cap": "",
+      "sub": "",
+      "wm": "",
+      "focus": "50% 30%"
+    },
+    {
+      "src": "/recruits/vincent-firenze/g-pbu.webp",
+      "cap": "",
+      "sub": "",
+      "wm": "",
+      "focus": "45% 35%"
+    }
+  ],
   "honors": [
     "2× ACC Linebacker of the Week",
     "FCS National Defensive Player of the Week (Dayton, 2025)"
@@ -437,5 +473,6 @@
       "name": "Dad",
       "role": "family"
     }
-  ]
+  ],
+  "shareImage": "/recruits/vincent-firenze/share-1.jpg"
 }
