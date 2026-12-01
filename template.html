@@ -195,7 +195,7 @@ body[data-pagemode="draft"] section[data-mode~="draft"],body[data-pagemode="coll
 .vs .heads figure{margin:0;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-width:0}
 .vs .heads img{display:block;margin:0 auto;height:min(40vw,260px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.6))}
 .vs .heads .me-ph{display:flex;align-items:flex-end;justify-content:center;height:min(40vw,260px);font-family:var(--display);font-weight:900;font-size:clamp(4rem,18vw,9rem);line-height:.9;color:rgba(234,240,248,.12);-webkit-text-stroke:1px rgba(234,240,248,.35)}
-.vs .heads figcaption{margin-top:8px;font-family:var(--display);font-weight:800;font-size:clamp(.95rem,4.4vw,1.35rem);white-space:nowrap;text-transform:uppercase;letter-spacing:.02em;padding-bottom:12px}
+.vs .heads figcaption{margin-top:8px;font-family:var(--display);font-weight:800;font-size:clamp(.95rem,4.4vw,1.35rem);white-space:normal;text-wrap:balance;line-height:1.05;text-transform:uppercase;letter-spacing:.02em;padding-bottom:12px}
 .vs .heads figcaption.them{color:var(--blue)}
 .vs .x{font-family:var(--display);font-weight:900;font-size:2.2rem;color:var(--muted);align-self:center;padding:0 6px}
 .vs table{width:100%;border-collapse:collapse;font-size:.96rem}
@@ -837,16 +837,16 @@ section>.eyebrow::before{content:"";display:inline-block;width:18px;height:2px;b
     <h2>Who picks up the phone</h2>
     <div class="team">
       <div class="person">
+        <div class="ph-frame real"><img src="/people/jack.jpg" alt="Jack Tabb III"></div>
+        <div><h3>Jack Tabb III</h3><div class="role">Your point of contact · agent · former NFL tight end · former coach</div>
+        <p>He's sat in every seat you're about to sit in. A four-year letterman and graduate at North Carolina<span id="playedWho"></span>, then a tight end with the New Orleans Saints, represented by JB Sports. Then a coach at Michigan State<span id="coachedWho"></span>. Now he's the agent, working beside Jack Bechta, the man who represented him.</p>
+        <p>Along the way he earned a master's in business administration and educational psychology from North Texas and a master's in sports administration from Michigan State. He knows what the contract says and what the locker room feels like. He's watched your tape, he'll be at your games, and he picks up.</p></div>
+      </div>
+      <div class="person">
         <div class="ph-frame real"><img src="/people/bechta.jpg" alt="Jack Bechta"></div>
         <div><h3>Jack Bechta</h3><div class="role">President &amp; founder · NFL contract advisor since 1986</div>
         <p>Full football scholarship at Texas A&amp;M–Kingsville, graduated with honors in finance and real estate. 125+ NFL players represented and 300+ contracts negotiated, including first-rounders, Pro Bowlers and the highest paid at their positions.</p>
         <p>Also a certified financial consultant and an insurance and retirement-planning specialist, with a real estate broker's license at 22. The money side gets the same eye as the contract. Based in San Diego and reachable 24/7.</p></div>
-      </div>
-      <div class="person">
-        <div class="ph-frame real"><img src="/people/jack.jpg" alt="Jack Tabb III"></div>
-        <div><h3>Jack Tabb III</h3><div class="role">Agent · former NFL tight end · former coach</div>
-        <p>He's sat in every seat you're about to sit in. A four-year letterman and graduate at North Carolina, then a tight end with the New Orleans Saints, represented by JB Sports. Then a coach at Michigan State<span id="coachedWho"></span>. Now he's the agent, working beside Jack Bechta, the man who represented him.</p>
-        <p>Along the way he earned a master's in business administration and educational psychology from North Texas and a master's in sports administration from Michigan State. He knows what the contract says and what the locker room feels like. He's watched your tape, he'll be at your games, and he picks up.</p></div>
       </div>
       <div class="person">
         <div class="ph-frame real"><img src="/people/ryan.jpg" alt="Ryan Hays"></div>
@@ -963,7 +963,7 @@ if(RECRUIT.proofFirst!==false){const pr=$('#proof'),ath=document.querySelector('
    ['Amani Hooker','S · Titans','/clients/card/hooker.webp','$48.6M','3 yrs · $29M guaranteed · Sept 2025. His second extension in Tennessee, after a career-high five interceptions in 2024.']],
   long:[
    ['Anthony Nelson','DE · Buccaneers','/clients/card/nelson.webp','Round 4 in 2019. Three contracts with the same team since, the latest two years, up to $12M, in 2025.'],
-   ['Kristian Welch','LB · Packers','/clients/card/welch.webp','Six seasons in the league, most of them on special teams. Re-signed with Green Bay in March 2026.'],
+   ['Kristian Welch','LB · Packers','/clients/card/welch.webp','In his seventh NFL season, most of them on special teams. Re-signed with Green Bay in March 2026.'],
    ['Jay Higgins','LB · Ravens','/clients/card/higgins.webp','Unanimous All-American, undrafted in 2025. Signed with Baltimore and made the 53 as a rookie.'],
    ['Connor Colby','OL · 49ers','/clients/card/colby.webp','Pick 249 of 257 in 2025. A seventh-round pick still gets a four-year deal and a bonus. The first contract is the floor.']]};
  const sec=$('#record');if(RECORD===false||!sec){if(sec)sec.remove()}else{
@@ -1154,6 +1154,8 @@ const CTA=RECRUIT.cta||{label:"Set up a meeting",sms:`Hey ${C.name}, it's ${RECR
    if(navigator.share){try{await navigator.share(data);return}catch(e){if(e&&e.name==='AbortError')return}}
    try{await navigator.clipboard.writeText(url);btn.textContent='Link copied';setTimeout(()=>btn.textContent='Share this page',2200)}catch(e){prompt('Copy this link',url)}});}
 /* Jack's coaching résumé: name the players he coached only when they match this recruit's position */
+/* Jack's playing résumé: on a linebacker's page, say he played the position too */
+{const P={LB:', where he played tight end and linebacker in the same season'};const el=$('#playedWho');if(el)el.textContent=RECRUIT.playedWho!=null?RECRUIT.playedWho:(P[RECRUIT.positionGroup]||'')}
 {const C={WR:', where his players included receivers Jayden Reed, Keon Coleman, Jalen Nailor and Germie Bernard'};const el=$('#coachedWho');if(el)el.textContent=RECRUIT.coachedWho!=null?RECRUIT.coachedWho:(C[RECRUIT.positionGroup]||'')}
 $('#footName').textContent=`${RECRUIT.first} ${RECRUIT.last}`;{const fc=$('#footCalc');if(fc&&(RECRUIT.mode!=='draft'||RECRUIT.intro))fc.remove()}{const tl=$('#trainLede');const dc=String(RECRUIT.draftClass||'').match(/20\d\d/);if(tl&&/in the 2027 class/.test(tl.textContent))tl.textContent=tl.textContent.replace('best-prepared TE in the 2027 class',dc?`best-prepared TE in the ${dc[0]} class`:'best-prepared TE in your class')}$('#contactName').textContent=`${C.name} · text or call`; $('#phone').textContent=C.phone; $('#email').textContent=C.email;
 

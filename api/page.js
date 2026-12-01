@@ -55,12 +55,13 @@ module.exports = async (req, res) => {
       if (fwd && got !== 'admin' && alertsOn) {
         try { await sendAlert({ to: rec.alertTo, subject: `${people.label(rec, fwd)}'s link opened on a second phone`, text: `${people.label(rec, fwd)}'s link for ${rec.first} ${rec.last} was opened on a phone it wasn't first opened on. They got in with the ${got} code, so alerts from that phone will say "${got}".` }); } catch (e) {}
       }
-      res.setHeader('Set-Cookie', gate.cookieFor(rec, got));
+      { const dev = gate.deviceId(req); res.setHeader('Set-Cookie', dev.isNew ? [gate.cookieFor(rec, got), gate.deviceCookie(dev.id)] : gate.cookieFor(rec, got)); }
       let back = typeof f.back === 'string' && /^[?#][\w=&#.-]*$/.test(f.back) ? f.back : '';
       if (got === 'family' && !rec.intro && !/#parents/.test(back)) back = '?v=p#parents';
       res.setHeader('Location', `${base}${back}`);
       return res.status(303).end();
     }
+    if (person && person.off) return res.status(410).end(OFF_PAGE(true));   // this person's link was closed
     if (person) {
       const dev = gate.deviceId(req);
       const c = await people.claim(rec, person, dev.id);
@@ -78,6 +79,7 @@ module.exports = async (req, res) => {
     }
     who = gate.whoFromReq(req, rec);
     if (!who) return res.status(200).end(gate.gatePage(rec));
+    { const me = people.findById(rec, who.pid); if (me && me.off) return res.status(410).end(OFF_PAGE(true)); }
   }
   const role = who ? who.role : null;
 

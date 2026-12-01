@@ -102,7 +102,7 @@
   "defaultPick": 90,
   "timeline": [
     {
-      "when": "Oct 2026",
+      "when": "Now",
       "what": "Senior season",
       "jb": "Jack at games. Weekly film notes. We start the scout conversations now.",
       "now": true
@@ -418,7 +418,7 @@
     },
     {
       "q": "What if he's not drafted where we hope?",
-      "a": "It happens, and it isn't the end. Kristian Welch signed with us as an undrafted free agent in 2020 and has played six NFL seasons. The slot decides the first contract; preparation decides the second."
+      "a": "It happens, and it isn't the end. Kristian Welch signed with us as an undrafted free agent in 2020 and is in his seventh NFL season. The slot decides the first contract; preparation decides the second."
     },
     {
       "q": "Who are you, really?",
@@ -490,8 +490,6 @@
   },
   "heroStyle": "room",
   "honors": [
-    "John Mackey Award watch list",
-    "John Mackey Award semifinalist",
     "John Mackey Award finalist"
   ],
   "shareImage": "/recruits/eli-finley/share-k9.jpg",

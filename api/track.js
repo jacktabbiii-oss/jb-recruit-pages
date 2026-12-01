@@ -34,6 +34,14 @@ module.exports = async (req, res) => {
   const who = person ? people.label(r, person) : name;
   const tab = b.view === 'parents' ? (r.familyLabel || 'parents tab') : `${r.first}'s tab`;
   const device = /iPhone|iPad/.test(b.ua || '') ? 'iPhone' : /Android/.test(b.ua || '') ? 'Android' : 'desktop';
+  // Where and on what: city from Vercel's edge headers, plus a short tag per browser.
+  // Same person, new tag or a far-off city = the link is on a device it wasn't on before.
+  const hd = req.headers || {};
+  let city = ''; try { city = decodeURIComponent(String(hd['x-vercel-ip-city'] || '')); } catch (e) {}
+  const region = String(hd['x-vercel-ip-country-region'] || ''), country = String(hd['x-vercel-ip-country'] || '');
+  const place = [city, country === 'US' || !country ? region : country].filter(Boolean).join(', ').replace(/[^\p{L}\p{N} ,.'-]/gu, '').slice(0, 60);
+  const tag = gate.deviceTag(req);
+  const where = `${place ? `\nWhere: ${place} (approximate, from the network)` : ''}${tag ? `\nDevice: ${device} ${tag}. The same tag means the same phone or computer as before; a new tag on this person's link means it was opened somewhere new.` : ''}`;
   const when = new Date().toLocaleString('en-US', { timeZone: process.env.ALERT_TZ || 'America/New_York', hour: 'numeric', minute: '2-digit', weekday: 'short' });
 
   try {
@@ -48,14 +56,14 @@ module.exports = async (req, res) => {
     } else if (b.ev === 'open' && shared) {
       await sendAlert({
         to: r.alertTo,
-        subject: fam ? `${name}'s family just opened their section` : `Someone opened ${name}'s page from a shared link (${tab})`,
-        text: `A forwarded copy of ${name}'s page was opened ${when} on ${device}, starting on ${tab}. Likely a parent, coach or someone close to him.`
+        subject: (fam ? `${name}'s family just opened their section` : `Someone opened ${name}'s page from a shared link`) + (place ? ` · ${place}` : ''),
+        text: `A forwarded copy of ${name}'s page was opened ${when} on ${device}, starting on ${tab}. Likely a parent, coach or someone close to him.${where}`
       });
     } else if (b.ev === 'open') {
       await sendAlert({
         to: r.alertTo,
-        subject: `${who} just opened the page (${tab})`,
-        text: `${who}'s page was opened ${when} on ${device}, starting on ${tab}.\n\nYou'll get a summary when they leave.\n\nLink: ${process.env.SITE_URL || ''}/r/${r.slug}/${r.token}`
+        subject: `${who} just opened the page${place ? ` · ${place}` : ''}${tag ? ` · ${device} ${tag}` : ''}`,
+        text: `${who}'s page was opened ${when} on ${device}, starting on ${tab}.\n\nYou'll get a summary when they leave.${where}\n\nLink: ${process.env.SITE_URL || ''}/r/${r.slug}/${r.token}`
       });
     } else if (b.ev === 'summary') {
       const seen = (Array.isArray(b.seen) ? b.seen : []).filter(s => typeof s === 'string').slice(0, 30);
@@ -72,6 +80,7 @@ module.exports = async (req, res) => {
           seen.length ? `Sections they reached:\n  • ${seen.join('\n  • ')}` : 'They left before the first section.',
           '',
           played.length ? `Videos played:\n  • ${played.join('\n  • ')}` : 'No videos played.',
+          where,
         ].join('\n')
       });
     }
