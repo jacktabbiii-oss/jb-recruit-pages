@@ -93,9 +93,9 @@
       "Your tape, your conference, and who's watching"
     ]
   ],
-  "fitTail": "You picked Indiana. This is what we'd make sure your agreement and your plan actually deliver. Ryan reads every agreement before you sign.",
+  "fitTail": "You picked Indiana. This is what we'd make sure your agreement and your plan actually deliver. Ryan reads every new agreement before you sign it.",
   "nil": {
-    "eyebrow": "Before you sign",
+    "eyebrow": "Before you get to campus",
     "cards": [
       [
         "You can have an agent now",
@@ -126,19 +126,19 @@
   },
   "timeline": [
     {
-      "when": "Now",
+      "when": "Fall 2026",
       "what": "Senior season",
-      "jb": "Jack at games. Film notes. Any deal read first and reported to your athletic director in writing within 48 hours.",
-      "now": true
+      "jb": "Jack at games. Film notes. Any deal read first and reported to your athletic director in writing within 48 hours."
     },
     {
-      "when": "Dec. 2–4",
-      "what": "Early signing period",
-      "jb": "<b>Decision point.</b> Indiana's written offer negotiated before, signed in this window. The NLI no longer exists; this is the agreement that counts."
+      "when": "Dec. 2, 2026",
+      "what": "Signed with Indiana",
+      "jb": "Done, on the first day of the early signing period."
     },
     {
       "when": "Winter to spring",
       "what": "Get ready",
+      "now": true,
       "jb": "Strength plan, the move to Bloomington, eligibility paperwork done right."
     },
     {
@@ -258,8 +258,8 @@
         "Any deal read first, reported to his athletic director in writing within 48 hours."
       ],
       [
-        "Dec. 2–4",
-        "Early signing period. Indiana's written offer negotiated before, signed in this window."
+        "Dec. 2",
+        "Signed with Indiana, on the first day of the early signing period."
       ],
       [
         "Spring",
@@ -532,7 +532,7 @@
     "George Kittle",
     "Riley Nowakowski"
   ],
-  "status": "committed",
+  "status": "signed",
   "commitSchool": "Indiana",
   "people": [
     {

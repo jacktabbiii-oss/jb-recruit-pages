@@ -46,7 +46,7 @@
     {
       "when": "Jan and Feb 2027",
       "what": "Senior Bowl",
-      "jb": "We push for the invite and manage every team meeting that week."
+      "jb": "You're in. We manage every team meeting that week."
     },
     {
       "when": "Jan to Feb",
@@ -421,6 +421,7 @@
   },
   "heroStyle": "room",
   "honors": [
+    "2027 Senior Bowl",
     "Third-team All-ACC",
     "John Mackey Award watch list",
     "Preseason first-team All-America (SIS)",
